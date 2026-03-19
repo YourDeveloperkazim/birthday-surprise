@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<text y='0.9em' font-size='90'>❤️</text>
+</svg>">
+<title>Gift 🎁</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+
+    /* Background */
+    background: url('page3bg.avif') no-repeat center center;
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Overlay */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 77, 108, 0.3);
+    z-index: 0;
+}
+
+/* Container */
+.container {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+}
+
+/* Title */
+.title {
+    font-size: 45px;
+    font-weight: 600;
+}
+
+/* Gift Area */
+.gift-area {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Gift Box */
+.gift-box {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    cursor: pointer;
+}
+
+/* Bottom */
+.base {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+/* Top lid */
+.lid {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: transform 0.6s ease;
+    z-index: 2;
+}
+
+/* Open animation */
+.lid.open {
+    transform: translateX(-200px);
+}
+
+/* Reveal box */
+.reveal {
+    width: 180px;
+    height: 180px;
+    background: #eee;
+    border-radius: 12px;
+    box-shadow: inset 0 5px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Items container inside box */
+.items {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* allow click only on items */
+}
+
+/* Each item */
+.item {
+    position: absolute;
+    width: 75px;
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: 0.4s ease;
+    pointer-events: auto;
+}
+
+/* Show after open */
+.gift-box.open .item {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Position inside box */
+.cake {
+    bottom: 30px;
+    left: 20px;
+}
+
+.letter {
+    bottom: 85px;
+    left: 51px;
+}
+
+.rose {
+    bottom: 30px;
+    right: 20px;
+}
+
+/* Hover */
+.item:hover {
+    transform: scale(1.2);
+}
+
+/* Pop animation */
+@keyframes pop {
+    0% { transform: scale(0.5); }
+    100% { transform: scale(1); }
+}
+
+/* Button */
+.btn-row {
+    display: flex;
+    justify-content: center;
+}
+
+.hint-btn {
+    position: relative;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+
+    background: linear-gradient(145deg, #f8a8b8, #e98fa2);
+    box-shadow: 
+        inset 0 2px 4px rgba(255,255,255,0.6),
+        0 4px 10px rgba(0,0,0,0.1);
+
+    transition: 0.25s;
+}
+
+.hint-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 50%;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    filter: blur(8px);
+}
+
+.hint-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+}
+
+.hint-btn:active {
+    transform: scale(0.95);
+}
+
+/* Mobile */
+@media(max-width: 480px) {
+    .gift-box, .reveal {
+        width: 140px;
+        height: 140px;
+    }
+
+    .items img {
+        width: 40px;
+    }
+
+    .title {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Row 1 -->
+    <div class="title">You’ve a package 🎁</div>
+
+    <!-- Row 2 -->
+    <div class="gift-area">
+
+    <div class="gift-box" onclick="openGift()">
+
+        <!-- Bottom box -->
+        <img src="bottomlid.png" class="base">
+
+        <!-- Items INSIDE box -->
+        <div class="items">
+            <img src="cake.png" class="item cake" onclick="openCake(event)">
+            <img src="letter.png" class="item letter" onclick="openLetter(event)">
+            <img src="rose.png" class="item rose" onclick="openRose(event)">
+        </div>
+
+        <!-- Top lid -->
+        <img src="toplid.png" class="lid" id="lid">
+
+    </div>
+
+</div>
+
+    <!-- Row 3 -->
+    <div class="btn-row">
+        <button class="hint-btn" onclick="openGift()">Click items to open 🎁</button>
+    </div>
+
+</div>
+
+<script>
+function openGift() {
+    const lid = document.getElementById("lid");
+    const reveal = document.getElementById("revealBox");
+
+    lid.classList.add("open");
+    reveal.classList.add("show");
+}
+
+function openCake(e) {
+    e.stopPropagation();
+    window.location.href = "page5.html";
+}
+
+function openLetter(e) {
+    e.stopPropagation();
+    window.location.href = "page4.html";
+}
+
+function openRose(e) {
+    e.stopPropagation();
+    window.location.href = "page6.html";
+}
+
+function openGift() {
+    const lid = document.getElementById("lid");
+    const box = document.querySelector(".gift-box");
+
+    lid.classList.add("open");
+    box.classList.add("open");
+}
+</script>
+
+</body>
+</html>

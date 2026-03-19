@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<text y='0.9em' font-size='90'>❤️</text>
+</svg>">
+<title>Best Wishes 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #fdebed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Container */
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+}
+
+/* Back button */
+.back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+/* Image box */
+.grid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+/* Hover effect */
+.grid img:hover {
+    transform: scale(1.05);
+}
+
+/* Text */
+.message {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #444;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Decorative text */
+.side-text {
+    position: absolute;
+    right: 40px;
+    top: 100px;
+    font-size: 24px;
+    color: #d88;
+    font-weight: 600;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid img {
+        height: 140px;
+    }
+}
+
+.glow-btn {
+    position: relative;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    margin-bottom: 10px;
+
+    background: linear-gradient(145deg, #f8a8b8, #e98fa2);
+
+    box-shadow: 
+        inset 0 2px 5px rgba(255,255,255,0.7),
+        0 6px 15px rgba(0,0,0,0.15);
+
+    transition: all 0.3s ease;
+}
+
+/* Shine effect */
+.glow-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 50%;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    filter: blur(10px);
+}
+
+/* Hover */
+.glow-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* Click */
+.glow-btn:active {
+    transform: scale(0.95);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <button class="glow-btn" onclick="location.href='page7.html'">
+    Back 💖
+    </button>
+
+    <div class="grid">
+        <img src="./images/WhatsApp Image 2026-03-19 at 7.39.31 PM.jpeg">
+        <img src="./images/WhatsApp Image 2026-03-19 at 7.39.32 PM (1).jpeg">
+        <img src="./images/WhatsApp Image 2026-03-19 at 7.39.32 PM (2).jpeg">
+        <img src="./images/WhatsApp Image 2026-03-19 at 7.39.32 PM.jpeg">
+        <img src="./images/WhatsApp Image 2026-03-19 at 7.39.33 PM.jpeg">
+        <img src="./images/WhatsApp Image 2026-03-19 at 7.39.34 PM (1).jpeg">
+        <img src="./images/WhatsApp Image 2026-03-19 at 7.39.34 PM.jpeg">
+        <img src="./images/WhatsApp Image 2026-03-19 at 7.39.35 PM (1).jpeg">
+        <img src="./images/WhatsApp Image 2026-03-19 at 7.39.35 PM (2).jpeg">
+    </div>
+
+    <div class="message">
+        Pretty isn’t just how you look — it’s how you treat people.  
+        And you do that beautifully. ❤️
+    </div>
+
+</div>
+
+</body>
+</html>

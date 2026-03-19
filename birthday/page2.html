@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<text y='0.9em' font-size='90'>❤️</text>
+</svg>">
+<title>Try Again 😏</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: #d8c2c6;
+    overflow: hidden;
+}
+
+/* Layout */
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+}
+
+/* TEXT ROW */
+.text-row svg text {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* IMAGE */
+.image-row img {
+    width: 300px;
+}
+
+/* BUTTON */
+.btn-row {
+    display: flex;
+}
+
+/* Glossy Button */
+button {
+    position: relative;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 40px;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    overflow: hidden;
+
+    background: linear-gradient(145deg, #f8a8b8, #e98fa2);
+    box-shadow: 
+        inset 0 2px 4px rgba(255,255,255,0.6),
+        0 4px 10px rgba(0,0,0,0.1);
+
+    transition: all 0.25s ease;
+}
+
+/* Shine */
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 50%;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    filter: blur(8px);
+}
+
+button:hover {
+    transform: translateY(-2px) scale(1.05);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Mobile */
+@media(max-width: 480px) {
+    .image-row img {
+        width: 160px;
+    }
+
+    .text-row svg text {
+        font-size: 22px;
+    }
+}
+
+/* Angry Emoji (same style as hearts) */
+.angry {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+/* Smooth floating */
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-800px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Row 1: TEXT -->
+    <div class="text-row">
+        <svg width="360" height="160" viewBox="0 0 360 160">
+            <defs>
+                <path id="curve2" d="M 10 140 Q 180 20 350 140" />
+            </defs>
+
+            <text text-anchor="middle">
+                <textPath href="#curve2" startOffset="50%">
+                    HOW DARE YOU!
+                </textPath>
+            </text>
+        </svg>
+    </div>
+
+    <!-- Row 2: IMAGE -->
+    <div class="image-row">
+        <!-- replace with your gun cat image -->
+        <img src="CAT2.png">
+    </div>
+
+    <!-- Row 3: BUTTON -->
+    <div class="btn-row">
+        <button onclick="goBack()">TRY AGAIN</button>
+    </div>
+
+</div>
+
+<script>
+// Go back to Page 1
+function goBack() {
+    window.location.href = "index.html";
+}
+
+function createAngry() {
+    const emoji = document.createElement("div");
+    emoji.classList.add("angry");
+    emoji.innerHTML = ["😡","😤","💢"][Math.floor(Math.random()*3)];
+
+    emoji.style.left = Math.random() * 100 + "vw";
+    emoji.style.bottom = "-20px";
+    emoji.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+    document.body.appendChild(emoji);
+
+    setTimeout(() => {
+        emoji.remove();
+    }, 6000);
+}
+
+setInterval(createAngry, 300);
+
+// Generate continuously
+setInterval(createAngry, 400);
+
+</script>
+
+</body>
+</html>

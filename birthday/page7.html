@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<text y='0.9em' font-size='90'>❤️</text>
+</svg>">
+<title>Gift For You 🎁</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f8dfe3; /* soft pink */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container */
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Heading */
+h1 {
+    font-size: 40px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* Gift row */
+.gift-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 40px; /* more space */
+    margin-top: 20px;
+}
+
+/* Gift */
+.gift {
+    width: 160px;   /* increased */
+    height: 160px;  /* increased */
+    background: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hover effect */
+.gift:hover {
+    transform: scale(1.12);
+}
+
+/* Image inside gift */
+.gift img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+}
+
+/* Footer text */
+p {
+    margin-top: 30px;
+    font-size: 16px;
+    color: #444;
+    letter-spacing: 1px;
+}
+
+/* Click animation */
+.open {
+    animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* 📱 Mobile Responsive */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .gift-boxes {
+        gap: 20px;
+    }
+
+    .gift {
+        width: 120px;
+        height: 120px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>GIFT FOR YOU!</h1>
+
+    <div class="gift-boxes">
+    
+    <div class="gift" onclick="openGift(this, 'page8.html')">
+        <img src="page7image.png" alt="gift1">
+    </div>
+
+    <div class="gift" onclick="openGift(this, 'page9.html')">
+        <img src="page7image.png" alt="gift2">
+    </div>
+
+</div>
+
+    <p>CLICK ANY GIFT TO OPEN</p>
+
+</div>
+
+<script>
+function openGift(element, page) {
+    element.classList.add("open");
+
+    setTimeout(() => {
+        window.location.href = page;
+    }, 500);
+}
+</script>
+
+</body>
+</html>

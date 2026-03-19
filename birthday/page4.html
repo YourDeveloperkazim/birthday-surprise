@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<text y='0.9em' font-size='90'>❤️</text>
+</svg>">
+<title>Letter 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(135deg, #ffe6ec, #fff5f7);
+    font-family: 'Playfair Display', serif;
+}
+
+/* Paper Container */
+.paper {
+    width: 90%;
+    max-width: 600px;
+    padding: 40px;
+
+    background: #fdf1d6;
+    border-radius: 10px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+
+    position: relative;
+
+    /* Burnt paper effect */
+    clip-path: polygon(
+        0% 5%, 5% 0%, 95% 0%, 100% 5%,
+        100% 95%, 95% 100%, 5% 100%, 0% 95%
+    );
+}
+
+/* Text */
+.text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #3b2f2f;
+}
+
+/* Heading */
+.text b {
+    font-size: 22px;
+}
+
+/* Button */
+button {
+    display: block;
+    margin: 25px auto 0;
+
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+
+    background: #e0d4b7;
+    color: #333;
+    font-weight: 500;
+
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    background: #d6c7a3;
+}
+
+/* Mobile */
+@media(max-width: 480px){
+    .paper {
+        padding: 25px;
+    }
+
+    .text {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="paper">
+
+    <div class="text">
+        <b>Happy Birthday Dear Fatima (Doremon),</b><br><br>
+
+        On this special day, I just want to remind you  
+            how special you are and how grateful I am  
+            to have a friend like you in my life.  
+
+            <br><br>
+
+            Your kindness, your smile, and your support  
+            make every moment brighter.  
+            You are not just a friend to me —  
+            you are someone who truly understands me.  
+
+            <br><br>
+
+            I know sometimes my behaviour might irritate you  
+            or make you feel upset, and I’m really sorry for that.  
+            Right now I am focused on building my future  
+            and proving myself in life.  
+
+            <br><br>
+
+            I believe one day I will be able to express  
+            my dreams openly to my family.  
+
+            <br><br>
+
+            I know you understand me, and that means a lot.  
+            I just hope you don’t misunderstand me.  
+
+            <br><br>
+
+            I want to create the best future for myself,  
+            and I hope you will always be part of it.  
+
+            <br><br>
+
+            Thank you for being such an important person 💖  
+
+            <br><br>
+
+            <b>Happy Birthday, my best friend 🎂✨</b>
+    </div>
+
+    <button onclick="goBack()">Back</button>
+
+</div>
+
+<script>
+function goBack() {
+    window.location.href = "page3.html";
+}
+</script>
+
+</body>
+</html>

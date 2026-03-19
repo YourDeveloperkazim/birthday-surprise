@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<text y='0.9em' font-size='90'>❤️</text>
+</svg>">
+<title>Accept the Gift</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: #d8c2c6;
+    overflow: hidden;
+}
+
+/* Main Layout */
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* vertical center */
+    align-items: center;
+    gap: 20px; /* space between rows */
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Row 1 - Text */
+.text-row svg text {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Row 2 - Image */
+.image-row img {
+    width: 300px;
+}
+
+/* Row 3 - Buttons */
+.btn-row {
+    display: flex;
+    gap: 20px;
+}
+
+/* Common Button */
+button {
+    position: relative;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    overflow: hidden;
+    
+    background: linear-gradient(145deg, #f8a8b8, #e98fa2);
+    box-shadow: 
+        inset 0 2px 4px rgba(255,255,255,0.6),
+        0 4px 10px rgba(0,0,0,0.1);
+
+    transition: all 0.25s ease;
+}
+
+/* Glossy shine effect */
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 50%;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    filter: blur(8px);
+}
+
+/* Hover */
+button:hover {
+    transform: translateY(-2px) scale(1.05);
+}
+
+/* Click effect */
+button:active {
+    transform: scale(0.95);
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+
+/* Mobile */
+@media(max-width: 480px) {
+    .image-row img {
+        width: 160px;
+    }
+
+    .text-row svg text {
+        font-size: 22px;
+    }
+
+    button {
+        font-size: 16px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Row 1: TEXT -->
+    <div class="text-row">
+        <svg width="360" height="160" viewBox="0 0 360 160">
+  <defs>
+    <!-- Wider curve -->
+    <path id="curvePath" d="M 10 140 Q 180 20 350 140" />
+  </defs>
+
+  <text fill="black" font-size="26" font-weight="700" text-anchor="middle">
+    <textPath href="#curvePath" startOffset="50%">
+      PLS ACCEPT THE GIFT
+    </textPath>
+  </text>
+</svg>
+    </div>
+
+    <!-- Row 2: IMAGE -->
+    <div class="image-row">
+        <img src="CAT1.png">
+    </div>
+
+    <!-- Row 3: BUTTONS -->
+    <div class="btn-row">
+        <button onclick="goYes()">YES</button>
+        <button onclick="goNo()">NO</button>
+    </div>
+
+</div>
+
+<script>
+// Navigation
+function goYes() {
+    window.location.href = "page3.html";
+}
+
+function goNo() {
+    window.location.href = "page2.html";
+}
+
+// Hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-20px";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+
+<script>
+// Navigation
+function goYes() {
+    window.location.href = "page3.html";
+}
+
+function goNo() {
+    window.location.href = "page2.html";
+}
+
+// Floating hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-20px";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+// Generate hearts continuously
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
